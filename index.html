@@ -1,69 +1,605 @@
+
+
 <!DOCTYPE html>
+
 <html lang="de">
+
 <head>
+
 <meta charset="UTF-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
 <meta name="theme-color" content="#090b10">
-<link rel="apple-touch-icon" href="shopify-icon.png">\n<link rel="icon" type="image/svg+xml" href="shopify-icon.svg">\n<link rel="manifest" href="manifest.webmanifest">
+
+<link rel="apple-touch-icon" href="shopify-icon.png">
+
+<link rel="icon" type="image/svg+xml" href="shopify-icon.svg">
+
+<link rel="manifest" href="manifest.webmanifest">
+
 <title>Notifications</title>
+
 <style>
+
 :root{color-scheme:dark;--bg:#090b10;--panel:#11151d;--panel2:#171d27;--line:#252d3a;--muted:#8792a3;--text:#f4f7fb;--accent:#a5f36b;--accent2:#c8ff9b;--red:#ff667a}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#1d2b24 0,transparent 36%),var(--bg);color:var(--text);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
-.wrap{max-width:1120px;margin:auto;padding:28px 22px 60px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px}.brand{display:flex;align-items:center;gap:11px;font-weight:850;font-size:23px;letter-spacing:2px}.logo-img{width:39px;height:39px;object-fit:contain;display:block}.status{border:1px solid var(--line);border-radius:99px;padding:8px 12px;color:var(--muted);font-size:12px;display:flex;align-items:center;gap:8px}.dot{width:7px;height:7px;border-radius:50%;background:#687384}.dot.live{background:var(--accent);box-shadow:0 0 12px #a5f36b}
-h1{font-size:clamp(28px,5vw,42px);line-height:1.05;margin:0 0 9px;letter-spacing:-1.6px}.sub{color:var(--muted);margin:0 0 28px}.layout{display:grid;grid-template-columns:1.05fr .95fr;gap:18px}.panel{background:linear-gradient(145deg,#141923,#10141c);border:1px solid var(--line);border-radius:19px;padding:22px;box-shadow:0 14px 40px #0002}.panel h2{font-size:16px;margin:0 0 5px}.hint{font-size:12px;color:var(--muted);margin:0 0 19px}.field{margin:0 0 15px}.field label{display:block;font-size:12px;color:#aab4c3;margin-bottom:7px}.field input,.field textarea,.field select{width:100%;border:1px solid #2a3442;background:#0b0f16;color:var(--text);border-radius:10px;padding:12px 13px;font:inherit;outline:none}.field input:focus,.field textarea:focus,.field select:focus{border-color:#9cdb6a;box-shadow:0 0 0 3px #a5f36b17}.field textarea{min-height:75px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.rangehead{display:flex;justify-content:space-between;align-items:center}.rangehead output{color:var(--accent);font-weight:750}.field input[type=range]{padding:0;accent-color:var(--accent);border:0;background:transparent}.checkrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:13px}.switch{appearance:none;width:42px;height:24px;border-radius:99px;background:#354052;position:relative;cursor:pointer;transition:.2s}.switch:checked{background:var(--accent)}.switch:before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;border-radius:50%;background:white;transition:.2s}.switch:checked:before{transform:translateX(18px);background:#172010}
-.btns{display:flex;gap:10px;margin-top:18px}.btn{border:0;border-radius:11px;padding:13px 18px;font-weight:800;font-size:14px;cursor:pointer;transition:.15s}.btn:active{transform:scale(.98)}.primary{background:var(--accent);color:#11170c;flex:1}.secondary{background:#242d3a;color:#e8edf5}.stop{background:#38202a;color:#ff9eaa;flex:1}.preview{min-height:220px;display:flex;flex-direction:column;justify-content:space-between}.previewtop{display:flex;align-items:center;justify-content:space-between}.pill{font-size:11px;color:var(--accent);background:#a5f36b16;border:1px solid #a5f36b36;border-radius:99px;padding:5px 9px}.notification{margin:20px 0 14px;background:#1a222e;border:1px solid #2a3544;border-radius:15px;padding:15px;display:flex;gap:12px;align-items:center}.thumb{width:49px;height:49px;border-radius:11px;background:transparent;display:grid;place-items:center;flex-shrink:0}.ntitle{font-weight:800;font-size:14px}.nmeta{font-size:12px;color:#a1adbd;margin-top:3px}.amount{color:var(--accent);font-size:18px;font-weight:850;margin-top:5px}.activity{margin-top:18px}.activityhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.activityhead h2{margin:0}.clear{color:var(--muted);background:none;border:0;font-size:12px;cursor:pointer}.feed{display:flex;flex-direction:column;gap:8px;max-height:290px;overflow:auto}.feeditem{padding:11px 12px;border:1px solid var(--line);border-radius:11px;display:flex;justify-content:space-between;gap:10px;font-size:12px}.feeditem strong{display:block;font-size:13px}.feeditem span{color:var(--muted)}.empty{color:var(--muted);font-size:13px;padding:16px 2px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px}.stat{background:#0d1219;border:1px solid var(--line);border-radius:12px;padding:12px}.stat small{color:var(--muted);display:block;font-size:11px}.stat b{font-size:20px}.foot{color:#667182;font-size:11px;text-align:center;margin-top:25px}
-@media(max-width:780px){.wrap{padding:20px 14px 40px}.layout{grid-template-columns:1fr}.panel{padding:18px}.top{margin-bottom:26px}.preview{min-height:unset}}
+
+*{box-sizing:border-box}
+
+body{margin:0;background:radial-gradient(ellipse at 80% -10%,#1d2b24 0,transparent 36%),var(--bg);color:var(--text);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+
+.wrap{max-width:1120px;margin:auto;padding:28px 22px 60px}
+
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px}
+
+.brand{display:flex;align-items:center;gap:11px;font-weight:850;font-size:23px;letter-spacing:2px}
+
+.logo-img{width:39px;height:39px;object-fit:contain;display:block}
+
+.status{border:1px solid var(--line);border-radius:99px;padding:8px 12px;color:var(--muted);font-size:12px;display:flex;align-items:center;gap:8px}
+
+.dot{width:7px;height:7px;border-radius:50%;background:#687384}
+
+.dot.live{background:var(--accent);box-shadow:0 0 12px #a5f36b}
+
+h1{font-size:clamp(28px,5vw,42px);line-height:1.05;margin:0 0 9px;letter-spacing:-1.6px}
+
+.sub{color:var(--muted);margin:0 0 28px}
+
+.layout{display:grid;grid-template-columns:1.05fr .95fr;gap:18px}
+
+.panel{background:linear-gradient(145deg,#141923,#10141c);border:1px solid var(--line);border-radius:19px;padding:22px;box-shadow:0 14px 40px #0002}
+
+.panel h2{font-size:16px;margin:0 0 5px}
+
+.hint{font-size:12px;color:var(--muted);margin:0 0 19px}
+
+.field{margin:0 0 15px}
+
+.field label{display:block;font-size:12px;color:#aab4c3;margin-bottom:7px}
+
+.field input,.field textarea,.field select{width:100%;border:1px solid #2a3442;background:#0b0f16;color:var(--text);border-radius:10px;padding:12px 13px;font:inherit;outline:none}
+
+.field input:focus,.field textarea:focus,.field select:focus{border-color:#9cdb6a;box-shadow:0 0 0 3px #a5f36b17}
+
+.field textarea{min-height:75px;resize:vertical}
+
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+.rangehead{display:flex;justify-content:space-between;align-items:center}
+
+.rangehead output{color:var(--accent);font-weight:750}
+
+.field input[type=range]{padding:0;accent-color:var(--accent);border:0;background:transparent}
+
+.checkrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:13px}
+
+.switch{appearance:none;width:42px;height:24px;border-radius:99px;background:#354052;position:relative;cursor:pointer;transition:.2s}
+
+.switch:checked{background:var(--accent)}
+
+.switch:before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;border-radius:50%;background:white;transition:.2s}
+
+.switch:checked:before{transform:translateX(18px);background:#172010}
+
+.btns{display:flex;gap:10px;margin-top:18px}
+
+.btn{border:0;border-radius:11px;padding:13px 18px;font-weight:800;font-size:14px;cursor:pointer;transition:.15s}
+
+.btn:active{transform:scale(.98)}
+
+.primary{background:var(--accent);color:#11170c;flex:1}
+
+.secondary{background:#242d3a;color:#e8edf5}
+
+.stop{background:#38202a;color:#ff9eaa;flex:1}
+
+.preview{min-height:220px;display:flex;flex-direction:column;justify-content:space-between}
+
+.previewtop{display:flex;align-items:center;justify-content:space-between}
+
+.pill{font-size:11px;color:var(--accent);background:#a5f36b16;border:1px solid #a5f36b36;border-radius:99px;padding:5px 9px}
+
+.notification{margin:20px 0 14px;background:#1a222e;border:1px solid #2a3544;border-radius:15px;padding:15px;display:flex;gap:12px;align-items:center}
+
+.thumb{width:49px;height:49px;border-radius:11px;background:transparent;display:grid;place-items:center;flex-shrink:0}
+
+.ntitle{font-weight:800;font-size:14px}
+
+.nmeta{font-size:12px;color:#a1adbd;margin-top:3px}
+
+.amount{color:var(--accent);font-size:18px;font-weight:850;margin-top:5px}
+
+.activity{margin-top:18px}
+
+.activityhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+
+.activityhead h2{margin:0}
+
+.clear{color:var(--muted);background:none;border:0;font-size:12px;cursor:pointer}
+
+.feed{display:flex;flex-direction:column;gap:8px;max-height:290px;overflow:auto}
+
+.feeditem{padding:11px 12px;border:1px solid var(--line);border-radius:11px;display:flex;justify-content:space-between;gap:10px;font-size:12px}
+
+.feeditem strong{display:block;font-size:13px}
+
+.feeditem span{color:var(--muted)}
+
+.empty{color:var(--muted);font-size:13px;padding:16px 2px}
+
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px}
+
+.stat{background:#0d1219;border:1px solid var(--line);border-radius:12px;padding:12px}
+
+.stat small{color:var(--muted);display:block;font-size:11px}
+
+.stat b{font-size:20px}
+
+.foot{color:#667182;font-size:11px;text-align:center;margin-top:25px}
+
+@media(max-width:780px){
+
+.wrap{padding:20px 14px 40px}
+
+.layout{grid-template-columns:1fr}
+
+.panel{padding:18px}
+
+.top{margin-bottom:26px}
+
+.preview{min-height:unset}
+
+}
+
 </style>
+
 </head>
+
 <body>
+
 <div class="wrap">
-<header class="top"><div class="brand"><img class="logo-img" src="shopify-icon.png" alt="Shopify Einkaufstasche">WAKE</div><div class="status"><i class="dot" id="dot"></i><span id="statusText">STOPPED</span></div></header>
+
+<header class="top">
+
+<div class="brand"><img class="logo-img" src="shopify-icon.png" alt="Shopify Einkaufstasche">WAKE</div>
+
+<div class="status"><i class="dot" id="dot"></i><span id="statusText">STOPPED</span></div>
+
+</header>
+
 <h1>Your sales. Your sound.<br><span style="color:var(--accent)">Your WAKE.</span></h1>
+
 <p class="sub">Erstelle deine eigenen Verkaufsbenachrichtigungen und starte deinen Feed.</p>
+
 <div class="layout">
+
 <section class="panel">
-<h2>Notification Setup</h2><p class="hint">Lege fest, was bei einer neuen Benachrichtigung angezeigt wird.</p>
+
+<h2>Notification Setup</h2>
+
+<p class="hint">Lege fest, was bei einer neuen Benachrichtigung angezeigt wird.</p>
+
 <div class="field"><label for="message">Nachricht</label><input id="message" value="You just made a sale!" maxlength="90"></div>
+
 <div class="field"><label for="product">Produktname</label><input id="product" value="Classic Hoodie" maxlength="60"></div>
-<div class="row"><div class="field"><label for="price">Preis (€)</label><input id="price" type="number" min="0" step=".01" value="59.99"></div><div class="field"><label for="order">Bestellnummer</label><input id="order" value="#1049" maxlength="20"></div></div>
-<div class="field"><label for="emoji">Produkt-Icon</label><select id="emoji"><option>🛍️</option><option>👕</option><option>👟</option><option>🎧</option><option>⌚</option><option>📦</option><option>✨</option></select></div>
-<div class="field"><div class="rangehead"><label for="speed">Intervall zwischen Benachrichtigungen</label><output id="speedOut">10 Sekunden</output></div><input id="speed" type="range" min="0.5" max="120" step="0.5" value="1"><div style="display:flex;justify-content:space-between;color:var(--muted);font-size:10px"><span>0,5 Sek.</span><span>120 Sek.</span></div></div>
-<div class="field"><label for="sound">Sound</label><select id="sound"><option value="cash">Cash register</option><option value="chime">Soft chime</option><option value="pop">Pop</option><option value="none">Kein Sound</option></select></div>
+
+<div class="row">
+
+<div class="field"><label for="price">Preis (€)</label><input id="price" type="number" min="0" step=".01" value="59.99"></div>
+
+<div class="field"><label for="order">Bestellnummer</label><input id="order" value="#1049" maxlength="20"></div>
+
+</div>
+
+<div class="field">
+
+<label for="emoji">Produkt-Icon</label>
+
+<select id="emoji">
+
+<option>🛍️</option><option>👕</option><option>👟</option><option>🎧</option><option>⌚</option><option>📦</option><option>✨</option>
+
+</select>
+
+</div>
+
+<div class="field">
+
+<div class="rangehead"><label for="speed">Intervall zwischen Benachrichtigungen</label><output id="speedOut">1 Sekunde</output></div>
+
+<input id="speed" type="range" min="0.5" max="120" step="0.5" value="1">
+
+<div style="display:flex;justify-content:space-between;color:var(--muted);font-size:10px"><span>0,5 Sek.</span><span>120 Sek.</span></div>
+
+</div>
+
+<div class="field">
+
+<label for="sound">Sound</label>
+
+<select id="sound">
+
+<option value="cash">Cash register</option>
+
+<option value="chime">Soft chime</option>
+
+<option value="pop">Pop</option>
+
+<option value="none">Kein Sound</option>
+
+</select>
+
+</div>
+
 <div class="checkrow"><span>Sound abspielen</span><input class="switch" id="soundOn" type="checkbox" checked></div>
+
 <div class="checkrow"><span>Browser-Benachrichtigungen</span><input class="switch" id="pushOn" type="checkbox" checked></div>
-<div class="btns"><button class="btn primary" id="start">▶ &nbsp; START</button><button class="btn secondary" id="test">Test</button></div>
+
+<div class="btns">
+
+<button class="btn primary" id="start">▶ &nbsp; START</button>
+
+<button class="btn secondary" id="test">Test</button>
+
+</div>
+
 </section>
+
 <section>
+
 <div class="panel preview">
-<div class="previewtop"><div><h2>Live Preview</h2><p class="hint" style="margin:4px 0 0">So sieht deine Benachrichtigung aus.</p></div><span class="pill">INSTANT</span></div>
-<div class="notification"><div class="thumb"><img src="shopify-icon.png" alt="" style="width:39px;height:39px;object-fit:contain"></div><div style="min-width:0"><div style="display:flex;align-items:center;gap:6px"><img src="shopify-icon.png" alt="" style="width:19px;height:19px;object-fit:contain"><span class="ntitle" id="pMessage">You just made a sale!</span></div><div class="nmeta" id="pProduct">Classic Hoodie · Order #1049</div><div class="amount" id="pPrice">+ €59.99</div></div></div>
+
+<div class="previewtop">
+
+<div><h2>Live Preview</h2><p class="hint" style="margin:4px 0 0">So sieht deine Benachrichtigung aus.</p></div>
+
+<span class="pill">INSTANT</span>
+
+</div>
+
+<div class="notification">
+
+<div class="thumb"><img src="shopify-icon.png" alt="" style="width:39px;height:39px;object-fit:contain"></div>
+
+<div style="min-width:0">
+
+<div style="display:flex;align-items:center;gap:6px">
+
+<img src="shopify-icon.png" alt="" style="width:19px;height:19px;object-fit:contain">
+
+<span class="ntitle" id="pMessage">You just made a sale!</span>
+
+</div>
+
+<div class="nmeta" id="pProduct">Classic Hoodie · Order #1049</div>
+
+<div class="amount" id="pPrice">+ €59.99</div>
+
+</div>
+
+</div>
+
 <div style="color:var(--muted);font-size:11px">Vorschau wird automatisch aktualisiert, wenn du deine Einstellungen änderst.</div>
+
 </div>
+
 <div class="panel activity">
+
 <div class="activityhead"><h2>Recent Notifications</h2><button class="clear" id="clear">Clear all</button></div>
-<div class="stats"><div class="stat"><small>NOTIFICATIONS SENT</small><b id="count">0</b></div><div class="stat"><small>SESSION TOTAL</small><b id="total">€0.00</b></div></div>
+
+<div class="stats">
+
+<div class="stat"><small>NOTIFICATIONS SENT</small><b id="count">0</b></div>
+
+<div class="stat"><small>SESSION TOTAL</small><b id="total">€0.00</b></div>
+
+</div>
+
 <div class="feed" id="feed"><div class="empty">Noch keine Benachrichtigungen. Drücke auf Start.</div></div>
+
 </div>
+
 </section>
+
 </div>
+
 <div class="foot">WAKE · Notification Control Center · Shopify-inspired layout</div>
+
 </div>
+
 <script>
+
 const $=id=>document.getElementById(id);
+
 let timer=null,count=0,total=0,ctx=null;
-function values(){return{message:$('message').value.trim()||'You just made a sale!',product:$('product').value.trim()||'New Product',price:Math.max(0,Number($('price').value)||0),order:$('order').value.trim()||'#1001',emoji:$('emoji').value}}
-function money(n){return new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}).format(n)}
-function preview(){let v=values();$('pMessage').textContent=v.message;$('pProduct').textContent=v.product+' · Order '+v.order;$('pPrice').textContent='+ '+money(v.price);$('pEmoji').textContent=v.emoji}
-['message','product','price','order','emoji'].forEach(id=>$(id).addEventListener('input',preview));
-$('speed').addEventListener('input',()=>{$('speedOut').textContent=String($('speed').value).replace('.', ',')+' Sekunden';if(timer){stop();start()}});
-function playSound(){if(!$('soundOn').checked||$('sound').value==='none')return;try{ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();let type=$('sound').value;let notes=type==='cash'?[880,1175,1568]:type==='chime'?[660,990]:[520,780];notes.forEach((f,i)=>{let o=ctx.createOscillator(),g=ctx.createGain();o.type=type==='pop'?'sine':'triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,ctx.currentTime+i*.11);g.gain.exponentialRampToValueAtTime(.12,ctx.currentTime+i*.11+.015);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+i*.11+.17);o.connect(g);g.connect(ctx.destination);o.start(ctx.currentTime+i*.11);o.stop(ctx.currentTime+i*.11+.19)})}catch(e){}}
-async function push(v){if(!$('pushOn').checked||!('Notification'in window))return;if(Notification.permission==='default'){try{await Notification.requestPermission()}catch(e){}}if(Notification.permission==='granted'){try{new Notification('Shopify · '+v.message,{body:v.product+' · '+money(v.price)+' · '+v.order,icon:'shopify-icon.png',badge:'shopify-icon.png',tag:'wake-sale-'+Date.now(),renotify:true})}catch(e){}}}
-function notify(){let v=values();count++;total+=v.price;$('count').textContent=count;$('total').textContent=money(total);let item=document.createElement('div');item.className='feeditem';let left=document.createElement('div'),strong=document.createElement('strong'),meta=document.createElement('span'),right=document.createElement('b');strong.textContent=v.message;meta.textContent=v.emoji+' '+v.product+' · '+v.order;right.textContent=money(v.price);right.style.color='var(--accent)';left.append(strong,meta);item.append(left,right);$('feed').prepend(item);while($('feed').children.length>30)$('feed').lastChild.remove();playSound();push(v)}
-function start(){if(timer)return;notify();timer=setInterval(notify,Number($('speed').value)*1000);$('dot').classList.add('live');$('statusText').textContent='RUNNING';$('start').textContent='Ⅱ  PAUSE';$('start').classList.add('stop');$('start').classList.remove('primary')}
-function stop(){if(timer){clearInterval(timer);timer=null}$('dot').classList.remove('live');$('statusText').textContent='STOPPED';$('start').textContent='▶  START';$('start').classList.remove('stop');$('start').classList.add('primary')}
+
+// Gespeicherte nächste Bestellnummer laden
+
+const savedOrder=localStorage.getItem('wakeNextOrder');
+
+if(savedOrder){
+
+    $('order').value=savedOrder;
+
+}
+
+function values(){
+
+return{
+
+message:$('message').value.trim()||'You just made a sale!',
+
+product:$('product').value.trim()||'New Product',
+
+price:Math.max(0,Number($('price').value)||0),
+
+order:$('order').value.trim()||'#1001',
+
+emoji:$('emoji').value
+
+};
+
+}
+
+function money(n){
+
+return new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}).format(n);
+
+}
+
+function preview(){
+
+let v=values();
+
+$('pMessage').textContent=v.message;
+
+$('pProduct').textContent=v.product+' · Order '+v.order;
+
+$('pPrice').textContent='+ '+money(v.price);
+
+}
+
+['message','product','price','order','emoji'].forEach(id=>{
+
+$(id).addEventListener('input',preview);
+
+});
+
+// Manuell geänderte Nummer ebenfalls speichern
+
+$('order').addEventListener('input',()=>{
+
+localStorage.setItem('wakeNextOrder',$('order').value);
+
+});
+
+$('speed').addEventListener('input',()=>{
+
+$('speedOut').textContent=String($('speed').value).replace('.',',')+' Sekunden';
+
+if(timer){
+
+stop();
+
+start();
+
+}
+
+});
+
+function playSound(){
+
+if(!$('soundOn').checked||$('sound').value==='none')return;
+
+try{
+
+ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();
+
+if(ctx.state==='suspended')ctx.resume();
+
+let type=$('sound').value;
+
+let notes=type==='cash'?[880,1175,1568]:type==='chime'?[660,990]:[520,780];
+
+notes.forEach((f,i)=>{
+
+let o=ctx.createOscillator(),g=ctx.createGain();
+
+o.type=type==='pop'?'sine':'triangle';
+
+o.frequency.value=f;
+
+g.gain.setValueAtTime(.0001,ctx.currentTime+i*.11);
+
+g.gain.exponentialRampToValueAtTime(.12,ctx.currentTime+i*.11+.015);
+
+g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+i*.11+.17);
+
+o.connect(g);
+
+g.connect(ctx.destination);
+
+o.start(ctx.currentTime+i*.11);
+
+o.stop(ctx.currentTime+i*.11+.19);
+
+});
+
+}catch(e){}
+
+}
+
+async function push(v){
+
+if(!$('pushOn').checked||!('Notification'in window))return;
+
+if(Notification.permission==='default'){
+
+try{await Notification.requestPermission()}catch(e){}
+
+}
+
+if(Notification.permission==='granted'){
+
+try{
+
+new Notification('Shopify · '+v.message,{
+
+body:v.product+' · '+money(v.price)+' · '+v.order,
+
+icon:'shopify-icon.png',
+
+badge:'shopify-icon.png',
+
+tag:'wake-sale-'+Date.now(),
+
+renotify:true
+
+});
+
+}catch(e){}
+
+}
+
+}
+
+function notify(){
+
+let v=values();
+
+count++;
+
+total+=v.price;
+
+$('count').textContent=count;
+
+$('total').textContent=money(total);
+
+let item=document.createElement('div');
+
+item.className='feeditem';
+
+let left=document.createElement('div');
+
+let strong=document.createElement('strong');
+
+let meta=document.createElement('span');
+
+let right=document.createElement('b');
+
+strong.textContent=v.message;
+
+meta.textContent=v.emoji+' '+v.product+' · '+v.order;
+
+right.textContent=money(v.price);
+
+right.style.color='var(--accent)';
+
+left.append(strong,meta);
+
+item.append(left,right);
+
+$('feed').prepend(item);
+
+while($('feed').children.length>30){
+
+$('feed').lastChild.remove();
+
+}
+
+playSound();
+
+push(v);
+
+// Bestellnummer automatisch hochzählen
+
+const match=v.order.match(/^(.*?)(\d+)$/);
+
+if(match){
+
+const next=match[1]+
+
+(Number(match[2])+1).toString().padStart(match[2].length,'0');
+
+$('order').value=next;
+
+// Nächste Nummer dauerhaft speichern
+
+localStorage.setItem('wakeNextOrder',next);
+
+preview();
+
+}
+
+}
+
+function start(){
+
+if(timer)return;
+
+notify();
+
+timer=setInterval(notify,Number($('speed').value)*1000);
+
+$('dot').classList.add('live');
+
+$('statusText').textContent='RUNNING';
+
+$('start').textContent='Ⅱ  PAUSE';
+
+$('start').classList.add('stop');
+
+$('start').classList.remove('primary');
+
+}
+
+function stop(){
+
+if(timer){
+
+clearInterval(timer);
+
+timer=null;
+
+}
+
+$('dot').classList.remove('live');
+
+$('statusText').textContent='STOPPED';
+
+$('start').textContent='▶  START';
+
+$('start').classList.remove('stop');
+
+$('start').classList.add('primary');
+
+}
+
 $('start').addEventListener('click',()=>timer?stop():start());
+
 $('test').addEventListener('click',()=>{notify()});
-$('clear').addEventListener('click',()=>{$('feed').innerHTML='<div class="empty">Noch keine Benachrichtigungen.</div>';count=0;total=0;$('count').textContent='0';$('total').textContent=money(0)});
-preview();$('speedOut').textContent=String($('speed').value).replace('.', ',')+' Sekunden';
+
+$('clear').addEventListener('click',()=>{
+
+$('feed').innerHTML='<div class="empty">Noch keine Benachrichtigungen.</div>';
+
+count=0;
+
+total=0;
+
+$('count').textContent='0';
+
+$('total').textContent=money(0);
+
+});
+
+preview();
+
+$('speedOut').textContent=String($('speed').value).replace('.',',')+' Sekunden';
+
 </script>
-</body></html>
+
+</body>
+
+</html>
